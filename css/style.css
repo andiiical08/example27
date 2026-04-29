@@ -223,9 +223,11 @@ section {
 .hamburger.open span:nth-child(1) {
   transform: translateY(9px) rotate(45deg);
 }
+
 .hamburger.open span:nth-child(2) {
   opacity: 0;
 }
+
 .hamburger.open span:nth-child(3) {
   transform: translateY(-9px) rotate(-45deg);
 }
@@ -252,11 +254,23 @@ section {
   opacity: 0.55;
   pointer-events: none;
   z-index: 1;
+  overflow-x: hidden;
 }
 
 .hero-bg-element img {
   width: 100%;
   filter: brightness(1.2);
+  z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(26, 54, 232, 0) 60%,
+      rgba(255, 255, 255, 1) 100%);
+  z-index: 1;
 }
 
 .hero-inner {
@@ -276,19 +290,20 @@ section {
 .hero-title {
   font-family: "Dancing Script", cursive;
   font-weight: 700;
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(3.5rem, 7vw, 6rem);
   line-height: 1;
   letter-spacing: 1px;
   margin-bottom: 16px;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 .hero-sub {
   font-size: clamp(0.85rem, 1.4vw, 1.05rem);
   font-weight: 400;
   letter-spacing: 2px;
-  opacity: 0.92;
+  /* opacity: 0.92; */
   text-transform: uppercase;
+  text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 .hero-img {
@@ -366,12 +381,29 @@ section {
   transform: scale(1.05);
 }
 
-.kenalan-banner {
+/* .kenalan-banner {
   background: var(--primary);
   margin: 0 -100vw;
   padding: 22px 100vw;
   text-align: center;
+} */
+.kenalan-banner {
+  background: var(--primary);
+  width: 100%;
+  padding: 22px 0;
+  text-align: center;
 }
+
+/* .kenalan-banner {
+  background: var(--primary);
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 22px 0;
+  width: 100vw;
+} */
 
 .kenalan-link {
   color: #fff;
@@ -395,8 +427,15 @@ section {
 }
 
 @keyframes bounceY {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 /* ---------- ABOUT ---------- */
@@ -732,14 +771,24 @@ section {
 .galeri-grid .reveal:nth-child(2) {
   transition-delay: 0.1s;
 }
+
 .gallery-grid .reveal:nth-child(3),
 .org-grid .reveal:nth-child(3),
 .galeri-grid .reveal:nth-child(3) {
   transition-delay: 0.2s;
 }
-.galeri-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
-.galeri-grid .reveal:nth-child(5) { transition-delay: 0.4s; }
-.galeri-grid .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+.galeri-grid .reveal:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.galeri-grid .reveal:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+.galeri-grid .reveal:nth-child(6) {
+  transition-delay: 0.5s;
+}
 
 /* ============================================
    RESPONSIVE - TABLET (768px - 1024px)
@@ -881,6 +930,9 @@ section {
     right: -15%;
     bottom: -20%;
     opacity: 0.35;
+  }
+  .hero-sub{
+    text-shadow: none;
   }
 
   /* Stack gallery to single column */
